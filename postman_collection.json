@@ -1,0 +1,31 @@
+{
+  "info": {
+    "name": "Flask User API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://127.0.0.1:5000" }],
+  "item": [
+    { "name": "List users", "request": { "method": "GET", "url": "{{baseUrl}}/api/users" } },
+    { "name": "Search users", "request": { "method": "GET", "url": "{{baseUrl}}/api/users?search=asha&role=developer" } },
+    { "name": "Get user 1", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/1" } },
+    {
+      "name": "Create user",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"ravi@example.com\",\n  \"role\": \"mentor\",\n  \"age\": 27\n}" },
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "Update user 1",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha.rao@example.com\",\n  \"role\": \"mentor\",\n  \"age\": 23\n}" },
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    { "name": "Delete user 1", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/users/1" } }
+  ]
+}
